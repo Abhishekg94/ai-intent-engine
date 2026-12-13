@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["subject", "category", "priority", "description"],
+  "properties": {
+    "subject": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 200
+    },
+    "category": {
+      "type": "string",
+      "enum": ["IT", "BILLING", "ORDER", "ACCESS", "GENERAL"]
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["LOW", "MEDIUM", "HIGH", "URGENT"]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 1500
+    },
+    "contactEmail": {
+      "type": "string",
+      "format": "email",
+      "maxLength": 255
+    }
+  }
+}

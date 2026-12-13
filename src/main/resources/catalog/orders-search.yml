@@ -1,0 +1,24 @@
+id: orders.search
+version: "1.0"
+domain: orders
+ownerEmail: commerce-team@example.com
+riskLevel: LOW
+executionMode: SYNC
+runtimeStatus: ACTIVE
+idempotencyRequired: false
+confirmationMode: NEVER
+confirmationTtlSeconds: 300
+requiredScopes:
+  - orders:read
+adapterKey: ordersSearchAdapter
+schemaRef: catalog/orders-search-v1.0.schema.json
+autoProceedThreshold: 0.80
+clarifyThreshold: 0.50
+description: "Search the authenticated caller's orders with optional status or minimum total amount filters."
+examples:
+  - intent: "Show all my shipped orders"
+    arguments:
+      status: SHIPPED
+  - intent: "List my orders above 3000"
+    arguments:
+      minAmount: 3000

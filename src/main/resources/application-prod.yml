@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/nlapi}
+    username: ${DATABASE_USERNAME:nlapi}
+    password: ${DATABASE_PASSWORD}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 2000
+      leak-detection-threshold: 10000
+  h2:
+    console:
+      enabled: false
+
+nlapi:
+  privacy:
+    persist-raw-prompts: false
+  security:
+    dev-header-auth-enabled: false

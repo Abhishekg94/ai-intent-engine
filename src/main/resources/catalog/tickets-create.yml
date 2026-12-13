@@ -1,0 +1,31 @@
+id: tickets.create
+version: "1.0"
+domain: support
+ownerEmail: support-ops@example.com
+riskLevel: MEDIUM
+executionMode: SYNC
+runtimeStatus: ACTIVE
+idempotencyRequired: true
+confirmationMode: NEVER
+confirmationTtlSeconds: 300
+requiredScopes:
+  - tickets:write
+adapterKey: ticketsCreateAdapter
+schemaRef: catalog/tickets-create-v1.0.schema.json
+autoProceedThreshold: 0.85
+clarifyThreshold: 0.55
+description: "Create a new support or IT helpdesk ticket with subject, category, priority, and description."
+examples:
+  - intent: "Create a high priority IT ticket: VPN keeps disconnecting since morning"
+    arguments:
+      subject: "VPN keeps disconnecting"
+      category: IT
+      priority: HIGH
+      description: "VPN keeps disconnecting since morning"
+  - intent: "Raise a billing ticket about duplicate invoice charge and contact me at user@example.com"
+    arguments:
+      subject: "Duplicate invoice charge"
+      category: BILLING
+      priority: MEDIUM
+      description: "Duplicate invoice charge"
+      contactEmail: "user@example.com"

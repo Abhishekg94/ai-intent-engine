@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.example.nlapi.application.EndToEndPlatformPhase4Test
+-------------------------------------------------------------------------------
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.60 s -- in com.example.nlapi.application.EndToEndPlatformPhase4Test

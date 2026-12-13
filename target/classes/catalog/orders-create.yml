@@ -1,0 +1,30 @@
+id: orders.create
+version: "1.0"
+domain: orders
+ownerEmail: commerce-team@example.com
+riskLevel: HIGH
+executionMode: SYNC
+runtimeStatus: ACTIVE
+idempotencyRequired: true
+confirmationMode: ALWAYS
+confirmationTtlSeconds: 300
+requiredScopes:
+  - orders:write
+adapterKey: ordersCreateAdapter
+schemaRef: catalog/orders-create-v1.0.schema.json
+autoProceedThreshold: 0.88
+clarifyThreshold: 0.55
+description: "Create a new product order for a specified productId, quantity, deliveryType, and deliveryAddressId."
+examples:
+  - intent: "Create an order for 2 units of product P501 with express delivery to ADDR-HOME-1"
+    arguments:
+      productId: P501
+      quantity: 2
+      deliveryType: EXPRESS
+      deliveryAddressId: ADDR-HOME-1
+  - intent: "Order 1 unit of P502 using standard shipping to my work address ADDR-WORK-1"
+    arguments:
+      productId: P502
+      quantity: 1
+      deliveryType: STANDARD
+      deliveryAddressId: ADDR-WORK-1

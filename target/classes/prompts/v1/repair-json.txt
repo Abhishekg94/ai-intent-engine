@@ -1,0 +1,4 @@
+Your previous JSON output failed strict schema validation with the following errors:
+{{VALIDATION_ERRORS}}
+
+Return ONLY a corrected JSON object conforming strictly to the required envelope schema. Do not include markdown fences, commentary, or extra keys. Do not invent values not present in the user data.

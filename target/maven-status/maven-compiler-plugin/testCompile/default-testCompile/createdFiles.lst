@@ -1,0 +1,10 @@
+com\example\nlapi\eval\GoldenAndAdversarialEvalTest$1.class
+com\example\nlapi\privacy\PiiSanitizerTest.class
+com\example\nlapi\llm\LlmPipelinePhase2Test.class
+com\example\nlapi\ArchitectureBoundaryTest.class
+com\example\nlapi\eval\GoldenAndAdversarialEvalTest.class
+com\example\nlapi\NlApiApplicationTests.class
+com\example\nlapi\catalog\CatalogAndPersistencePhase1Test.class
+com\example\nlapi\eval\GoldenAndAdversarialEvalTest$EvalCase.class
+com\example\nlapi\application\EndToEndPlatformPhase4Test.class
+com\example\nlapi\policy\ValidationPolicyPipelinePhase3Test.class

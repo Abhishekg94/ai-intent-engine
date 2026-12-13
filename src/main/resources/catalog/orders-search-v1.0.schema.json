@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["CREATED", "SHIPPED", "DELIVERED", "CANCELLED"]
+    },
+    "minAmount": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["orderId"],
+  "properties": {
+    "orderId": {
+      "type": "string",
+      "pattern": "^ORD-[A-Za-z0-9-]{3,24}$"
+    }
+  }
+}

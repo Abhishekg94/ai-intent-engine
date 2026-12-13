@@ -1,0 +1,84 @@
+spring:
+  application:
+    name: ai-intent-engine
+  profiles:
+    default: local
+  threads:
+    virtual:
+      enabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+server:
+  port: 8080
+  error:
+    include-stacktrace: never
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+
+nlapi:
+  orchestrator:
+    max-clarification-turns: 3
+    clarification-ttl: 15m
+    default-confirmation-ttl: 5m
+    max-intent-chars: 2000
+    max-request-bytes: 16384
+  llm:
+    provider: ${NLAPI_LLM_PROVIDER:mock}
+    base-url: ${NLAPI_LLM_BASE_URL:https://api.openai.com/v1}
+    api-key: ${NLAPI_LLM_API_KEY:}
+    model-id: ${NLAPI_LLM_MODEL:gpt-4o-mini}
+    prompt-version: v1
+    temperature: 0.0
+    max-input-tokens: 4096
+    max-output-tokens: 1024
+    max-repair-retries: 1
+    timeout: 8s
+  privacy:
+    persist-raw-prompts: false
+    pii-vault-ttl: 20m
+  quotas:
+    default-tenant-daily-tokens: 2000000
+    default-caller-rpm: 60
+  security:
+    hmac-secret: ${NLAPI_HMAC_SECRET:local-dev-hmac-secret-change-in-prod-32bytes}
+    dev-header-auth-enabled: false
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      llmProvider:
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 20
+        failureRateThreshold: 50
+        waitDurationInOpenState: 30s
+        permittedNumberOfCallsInHalfOpenState: 3
+  bulkhead:
+    instances:
+      llmProvider:
+        maxConcurrentCalls: 40
+        maxWaitDuration: 500ms
+      downstreamDefault:
+        maxConcurrentCalls: 60
+        maxWaitDuration: 250ms
+  retry:
+    instances:
+      llmTransient:
+        maxAttempts: 2
+        waitDuration: 250ms
+        retryExceptions:
+          - com.example.nlapi.llm.LlmTransientException

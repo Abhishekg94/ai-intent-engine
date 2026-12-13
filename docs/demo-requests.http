@@ -1,0 +1,83 @@
+### 1. List Caller-Visible Capabilities
+GET http://localhost:8080/api/v1/nl/capabilities
+X-Dev-Tenant: tenant-a
+X-Dev-Principal: user-1
+
+### 2. Happy Path Read (orders.search)
+POST http://localhost:8080/api/v1/nl/requests
+Content-Type: application/json
+X-Dev-Tenant: tenant-a
+X-Dev-Principal: user-1
+
+{
+  "intent": "Show all my shipped orders",
+  "locale": "en-IN"
+}
+
+### 3. Multi-Turn Clarification (orders.get_status - Turn 1: Missing orderId)
+POST http://localhost:8080/api/v1/nl/requests
+Content-Type: application/json
+X-Dev-Tenant: tenant-a
+X-Dev-Principal: user-1
+
+{
+  "intent": "Check the status of my order",
+  "locale": "en-IN"
+}
+
+### 4. Clarification Follow-Up (replace {requestId} from Step 3)
+POST http://localhost:8080/api/v1/nl/requests/{requestId}/responses
+Content-Type: application/json
+X-Dev-Tenant: tenant-a
+X-Dev-Principal: user-1
+
+{
+  "responseType": "CLARIFICATION",
+  "value": "ORD-1001"
+}
+
+### 5. Reversible Write with PII Pseudonymization & Idempotency (tickets.create)
+POST http://localhost:8080/api/v1/nl/requests
+Content-Type: application/json
+X-Dev-Tenant: tenant-a
+X-Dev-Principal: user-1
+Idempotency-Key: demo-ticket-key-0001
+
+{
+  "intent": "Raise a billing ticket about duplicate invoice charge and contact alice@example.com",
+  "locale": "en-IN"
+}
+
+### 6. High-Risk Confirmation-Gated Write (orders.create)
+POST http://localhost:8080/api/v1/nl/requests
+Content-Type: application/json
+X-Dev-Tenant: tenant-a
+X-Dev-Principal: user-1
+Idempotency-Key: demo-order-key-0001
+
+{
+  "intent": "Create an order for 2 units of product P501 with express delivery to ADDR-HOME-1",
+  "locale": "en-IN"
+}
+
+### 7. Explicit Confirmation (replace {requestId} and {confirmationToken} from Step 6)
+POST http://localhost:8080/api/v1/nl/requests/{requestId}/responses
+Content-Type: application/json
+X-Dev-Tenant: tenant-a
+X-Dev-Principal: user-1
+
+{
+  "responseType": "CONFIRM",
+  "confirmationToken": "{confirmationToken}"
+}
+
+### 8. Admin Runtime Kill Switch (Disable orders.create without restart)
+PATCH http://localhost:8080/api/v1/admin/capabilities/orders.create/versions/1.0
+Content-Type: application/json
+X-Dev-Tenant: tenant-a
+X-Dev-Principal: admin-1
+X-Dev-Roles: ADMIN
+
+{
+  "runtimeStatus": "DISABLED"
+}
